@@ -1,14 +1,20 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { IoIosArrowDown } from "react-icons/io";
-import { MdOutlinePhoneInTalk } from "react-icons/md";
-import { FaInstagram } from "react-icons/fa6";
-import { RiFacebookCircleLine } from "react-icons/ri";
-import { TbBrandLinkedin } from "react-icons/tb";
-import { CiYoutube } from 'react-icons/ci';
-import { GiHamburgerMenu } from "react-icons/gi";
-import { IoCloseSharp } from "react-icons/io5";
+// Lucide Icons (UI)
+import { 
+  ChevronDown, 
+  PhoneCall, 
+  Menu, 
+  X, 
+  GraduationCap
+} from 'lucide-react';
+// React Icons (Social Media Brands)
+import { FaFacebook, FaInstagram, FaLinkedin, FaYoutube } from 'react-icons/fa';
+
 import logo from '../../../assets/logo.png';
+import canada from '../../../assets/canada.png';
+import federal from '../../../assets/federal.png';
+import camb from '../../../assets/camb.png';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const services = [
@@ -68,9 +74,9 @@ const DesktopDropdown = ({ title, mainLink, items }) => {
     >
       <Link 
         to={mainLink} 
-        style={{ display: 'flex', alignItems: 'center', gap: '4px', color: 'white', textDecoration: 'none', fontWeight: 500, padding: '1rem 0' }}
+        style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'white', textDecoration: 'none', fontWeight: 600, fontSize: '1.15rem', padding: '1rem 0' }}
       >
-        {title} <IoIosArrowDown style={{ fontSize: '0.8rem', transform: isOpen ? 'rotate(180deg)' : 'rotate(0)', transition: 'transform 0.2s' }} />
+        {title} <ChevronDown size={18} style={{ transform: isOpen ? 'rotate(180deg)' : 'rotate(0)', transition: 'transform 0.2s' }} />
       </Link>
       
       <AnimatePresence>
@@ -90,7 +96,7 @@ const DesktopDropdown = ({ title, mainLink, items }) => {
               border: '1px solid rgba(255,255,255,0.15)',
               borderRadius: '1rem',
               padding: '1rem',
-              minWidth: '240px',
+              minWidth: '280px',
               display: 'flex',
               flexDirection: 'column',
               gap: '0.25rem',
@@ -103,7 +109,7 @@ const DesktopDropdown = ({ title, mainLink, items }) => {
                 key={item.name} 
                 to={`/${item.nameLink}`}
                 style={{ 
-                  color: '#cbd5e1', textDecoration: 'none', fontSize: '0.9rem', padding: '0.6rem 1rem', borderRadius: '0.5rem', transition: 'all 0.2s' 
+                  color: '#cbd5e1', textDecoration: 'none', fontSize: '1.1rem', padding: '0.7rem 1rem', borderRadius: '0.5rem', transition: 'all 0.2s' 
                 }}
                 className="hover:bg-indigo-500/20 hover:text-white hover:pl-5"
               >
@@ -117,7 +123,7 @@ const DesktopDropdown = ({ title, mainLink, items }) => {
   );
 };
 
-// ✅ FIX: accept closeMenu prop; call it on every link click
+// Mobile Accordion Component
 const MobileAccordion = ({ title, mainLink, items, isOpen, toggle, closeMenu }) => {
   return (
     <div style={{ borderBottom: '1px solid rgba(255,255,255,0.05)', paddingBottom: '0.5rem', marginBottom: '0.5rem' }}>
@@ -125,15 +131,17 @@ const MobileAccordion = ({ title, mainLink, items, isOpen, toggle, closeMenu }) 
         <Link
           to={mainLink}
           onClick={closeMenu}
-          style={{ color: 'white', textDecoration: 'none', fontWeight: 600, fontSize: '1.1rem', padding: '0.5rem 0', flex: 1 }}
+          style={{ color: 'white', textDecoration: 'none', fontWeight: 600, fontSize: '1.3rem', padding: '0.5rem 0', flex: 1 }}
         >
           {title}
         </Link>
         <button 
           onClick={toggle} 
-          style={{ background: 'transparent', border: 'none', color: '#a5b4fc', fontSize: '1.2rem', cursor: 'pointer', padding: '0.5rem' }}
+          style={{ background: 'transparent', border: 'none', color: '#a5b4fc', cursor: 'pointer', padding: '0.5rem', display: 'flex', alignItems: 'center' }}
         >
-          <motion.div animate={{ rotate: isOpen ? 180 : 0 }}><IoIosArrowDown /></motion.div>
+          <motion.div animate={{ rotate: isOpen ? 180 : 0 }}>
+            <ChevronDown size={22} />
+          </motion.div>
         </button>
       </div>
       
@@ -151,7 +159,7 @@ const MobileAccordion = ({ title, mainLink, items, isOpen, toggle, closeMenu }) 
                   key={item.name} 
                   to={`/${item.nameLink}`}
                   onClick={closeMenu}
-                  style={{ color: '#94a3b8', textDecoration: 'none', fontSize: '0.95rem', padding: '0.5rem 0' }}
+                  style={{ color: '#94a3b8', textDecoration: 'none', fontSize: '1.1rem', padding: '0.5rem 0' }}
                 >
                   {item.name}
                 </Link>
@@ -177,8 +185,6 @@ const Header = () => {
   });
 
   const handleClick = () => setClicked(!clicked);
-
-  // ✅ FIX: call this on any mobile nav link click
   const closeMobileMenu = () => setClicked(false);
 
   const toggleMenu = (menuName) => {
@@ -202,143 +208,214 @@ const Header = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const isMobile = screenWidth <= 900;
+  const isMobile = screenWidth <= 1350;
 
   return (
-    <nav style={{
-      position: 'fixed',
-      top: 0,
-      left: 0,
-      width: '100%',
-      zIndex: 9999,
-      overflow: 'visible',
-      transition: 'all 0.3s ease',
-      background: isScrolled ? 'rgba(15, 23, 42, 0.85)' : 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%)',
-      backdropFilter: isScrolled ? 'blur(16px)' : 'none',
-      borderBottom: isScrolled ? '1px solid rgba(255,255,255,0.1)' : '1px solid transparent',
-      boxShadow: isScrolled ? '0 10px 30px -10px rgba(0,0,0,0.5)' : 'none',
-      padding: isScrolled ? '0.5rem 0' : '0'
-    }}>
-      <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 1rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '80px', overflow: 'visible' }}>
-        
-        {/* Logo */}
-        <Link to={`/`} style={{ display: 'flex', alignItems: 'center' }} onClick={closeMobileMenu}>
-          <img src={logo} alt="logo" style={{ height: '60px', width: 'auto', objectFit: 'contain' }} />
-        </Link>
-
-        {/* Desktop Nav */}
-        {!isMobile && (
-          <div style={{ display: 'flex', gap: '2rem', alignItems: 'center', overflow: 'visible' }}>
-            <DesktopDropdown title="About Us" mainLink="/about-us" items={aboutUs} />
-            <DesktopDropdown title="Admission" mainLink="/apply-now" items={admissions} />
-            <DesktopDropdown title="Academics" mainLink="/skills-development-courses" items={services} />
-            <DesktopDropdown title="Locations" mainLink="/uae" items={locations} />
-            <DesktopDropdown title="Contact Us" mainLink="/contact-us" items={contactUs} />
-          </div>
-        )}
-
-        {/* Right Side */}
-        {!isMobile ? (
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-            <div style={{ 
-              width: '40px', height: '40px', borderRadius: '50%', 
-              border: '1px solid rgba(255,255,255,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#a5b4fc', fontSize: '1.2rem'
-            }}>
-              <MdOutlinePhoneInTalk />
-            </div>
-            <div>
-              <p style={{ margin: 0, fontSize: '0.75rem', color: '#94a3b8' }}>Call anytime</p>
-              <p style={{ margin: 0, fontSize: '1rem', fontWeight: 600, color: 'white' }}>+971 55 292 0583</p>
-            </div>
-          </div>
-        ) : (
-          <button onClick={handleClick} style={{ background: 'transparent', border: 'none', color: 'white', fontSize: '1.8rem', cursor: 'pointer' }}>
-            {clicked ? <IoCloseSharp /> : <GiHamburgerMenu />}
-          </button>
-        )}
-      </div>
-
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {isMobile && clicked && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            style={{
-              background: 'rgba(15, 23, 42, 0.98)',
-              backdropFilter: 'blur(10px)',
-              position: 'absolute',
-              top: '80px',
-              left: 0,
-              width: '100%',
-              maxHeight: 'calc(100vh - 80px)',
-              overflowY: 'auto',
-              padding: '1.5rem',
-              boxShadow: '0 20px 40px rgba(0,0,0,0.5)',
-              borderBottom: '1px solid rgba(255,255,255,0.1)'
+    <>
+      {/* TOP ANNOUNCEMENT BAR (Same gradient as main logo) */}
+      <div style={{
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        width: '100%',
+        zIndex: 10000,
+        background: 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%)', 
+        color: 'white',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: '0 2rem',
+        height: '70px', 
+        borderBottom: '1px solid rgba(255,255,255,0.1)',
+        boxShadow: '0 4px 15px rgba(0,0,0,0.2)'
+      }}>
+        {/* Center Text & Button */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
+          <span style={{ fontSize: isMobile ? '1rem' : '1.25rem', fontWeight: 600, letterSpacing: '0.5px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <GraduationCap size={26} color="#fbbf24" /> 
+            <span>
+              <strong style={{ color: '#fbbf24' }}>Hundreds of Ivy League Offers!</strong> See Our Record-Breaking Class of 2030 Results!
+            </span>
+          </span>
+          <Link 
+            to="/apply-now" 
+            style={{ 
+              color: '#1e1b4b', 
+              textDecoration: 'none', 
+              fontWeight: 700, 
+              padding: '0.5rem 1.5rem', 
+              background: '#fbbf24', 
+              borderRadius: '30px',
+              fontSize: '1.1rem',
+              transition: 'all 0.2s',
+              whiteSpace: 'nowrap',
+              boxShadow: '0 4px 15px rgba(251, 191, 36, 0.4)'
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.transform = 'scale(1.05)';
+              e.currentTarget.style.background = '#f59e0b';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.transform = 'scale(1)';
+              e.currentTarget.style.background = '#fbbf24';
             }}
           >
-            <MobileAccordion
-              title="About Us"
-              mainLink="/about-us"
-              items={aboutUs}
-              isOpen={openMenus.about}
-              toggle={() => toggleMenu('about')}
-              closeMenu={closeMobileMenu}
-            />
-            <MobileAccordion
-              title="Admission"
-              mainLink="/apply-now"
-              items={admissions}
-              isOpen={openMenus.admission}
-              toggle={() => toggleMenu('admission')}
-              closeMenu={closeMobileMenu}
-            />
-            <MobileAccordion
-              title="Academics"
-              mainLink="/skills-development-courses"
-              items={services}
-              isOpen={openMenus.academics}
-              toggle={() => toggleMenu('academics')}
-              closeMenu={closeMobileMenu}
-            />
-            <MobileAccordion
-              title="Locations"
-              mainLink="/uae"
-              items={locations}
-              isOpen={openMenus.location}
-              toggle={() => toggleMenu('location')}
-              closeMenu={closeMobileMenu}
-            />
-            <MobileAccordion
-              title="Contact Us"
-              mainLink="/contact-us"
-              items={contactUs}
-              isOpen={openMenus.contact}
-              toggle={() => toggleMenu('contact')}
-              closeMenu={closeMobileMenu}
-            />
+            Apply Now
+          </Link>
+        </div>
+      </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginTop: '2rem', paddingTop: '1.5rem', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: '#4f46e5', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontSize: '1.2rem' }}><MdOutlinePhoneInTalk /></div>
-                <div>
-                  <p style={{ margin: 0, fontSize: '0.8rem', color: '#94a3b8' }}>Call anytime</p>
-                  <p style={{ margin: 0, fontSize: '1rem', fontWeight: 600, color: 'white' }}>+971 55 292 0583</p>
+      {/* MAIN NAVIGATION */}
+      <nav style={{
+        position: 'fixed',
+        top: '70px', 
+        left: 0,
+        width: '100%',
+        zIndex: 9999,
+        overflow: 'visible',
+        transition: 'all 0.3s ease',
+        background: isScrolled ? 'rgba(15, 23, 42, 0.95)' : 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%)',
+        backdropFilter: isScrolled ? 'blur(16px)' : 'none',
+        borderBottom: isScrolled ? '1px solid rgba(255,255,255,0.1)' : '1px solid transparent',
+        boxShadow: isScrolled ? '0 10px 30px -10px rgba(0,0,0,0.5)' : 'none',
+        padding: isScrolled ? '0.5rem 0' : '0'
+      }}>
+        
+        <div style={{ maxWidth: '1500px', margin: '0 auto', padding: '0 2rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '140px', overflow: 'visible' }}>
+          
+          {/* PART 1: Main Logo */}
+          <Link to={`/`} style={{ display: 'flex', alignItems: 'center' }} onClick={closeMobileMenu}>
+            <img src={logo} alt="logo" style={{ height: '100px', width: 'auto', objectFit: 'contain', filter: 'drop-shadow(0 4px 6px rgba(0,0,0,0.3))' }} />
+          </Link>
+
+          {/* PART 2: Navigation Links */}
+          {!isMobile && (
+            <div style={{ display: 'flex', gap: '2rem', alignItems: 'center', overflow: 'visible', margin: '0 auto' }}>
+              <DesktopDropdown title="About Us" mainLink="/about-us" items={aboutUs} />
+              <DesktopDropdown title="Admission" mainLink="/apply-now" items={admissions} />
+              <DesktopDropdown title="Academics" mainLink="/skills-development-courses" items={services} />
+              <DesktopDropdown title="Locations" mainLink="/uae" items={locations} />
+              <DesktopDropdown title="Contact Us" mainLink="/contact-us" items={contactUs} />
+            </div>
+          )}
+
+          {/* PART 3: CAMB / Federal / Canada Logos */}
+          {!isMobile ? (
+            <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
+              <img
+                src={camb}
+                alt="CAMB"
+                style={{ height: '100px', width: 'auto', objectFit: 'contain', filter: 'drop-shadow(0 4px 6px rgba(0,0,0,0.3))' }}
+              />
+              <img
+                src={federal}
+                alt="Federal"
+                style={{ height: '100px', width: 'auto', objectFit: 'contain', filter: 'drop-shadow(0 4px 6px rgba(0,0,0,0.3))' }}
+              />
+              <img
+                src={canada}
+                alt="Canada"
+                style={{ height: '100px', width: 'auto', objectFit: 'contain', filter: 'drop-shadow(0 4px 6px rgba(0,0,0,0.3))' }}
+              />
+            </div>
+          ) : (
+            <button onClick={handleClick} style={{ background: 'transparent', border: 'none', color: 'white', cursor: 'pointer', display: 'flex', alignItems: 'center' }}>
+              {clicked ? <X size={36} /> : <Menu size={36} />}
+            </button>
+          )}
+        </div>
+
+        {/* Mobile Menu */}
+        <AnimatePresence>
+          {isMobile && clicked && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              style={{
+                background: 'rgba(15, 23, 42, 0.98)',
+                backdropFilter: 'blur(10px)',
+                position: 'absolute',
+                top: '140px', 
+                left: 0,
+                width: '100%',
+                maxHeight: 'calc(100vh - 140px)',
+                overflowY: 'auto',
+                padding: '1.5rem',
+                boxShadow: '0 20px 40px rgba(0,0,0,0.5)',
+                borderBottom: '1px solid rgba(255,255,255,0.1)'
+              }}
+            >
+              <MobileAccordion
+                title="About Us"
+                mainLink="/about-us"
+                items={aboutUs}
+                isOpen={openMenus.about}
+                toggle={() => toggleMenu('about')}
+                closeMenu={closeMobileMenu}
+              />
+              <MobileAccordion
+                title="Admission"
+                mainLink="/apply-now"
+                items={admissions}
+                isOpen={openMenus.admission}
+                toggle={() => toggleMenu('admission')}
+                closeMenu={closeMobileMenu}
+              />
+              <MobileAccordion
+                title="Academics"
+                mainLink="/skills-development-courses"
+                items={services}
+                isOpen={openMenus.academics}
+                toggle={() => toggleMenu('academics')}
+                closeMenu={closeMobileMenu}
+              />
+              <MobileAccordion
+                title="Locations"
+                mainLink="/uae"
+                items={locations}
+                isOpen={openMenus.location}
+                toggle={() => toggleMenu('location')}
+                closeMenu={closeMobileMenu}
+              />
+              <MobileAccordion
+                title="Contact Us"
+                mainLink="/contact-us"
+                items={contactUs}
+                isOpen={openMenus.contact}
+                toggle={() => toggleMenu('contact')}
+                closeMenu={closeMobileMenu}
+              />
+
+              {/* Mobile Logos */}
+              <div style={{ display: 'flex', gap: '1.5rem', marginTop: '2rem', paddingBottom: '1.5rem', borderBottom: '1px solid rgba(255,255,255,0.1)', alignItems: 'center', justifyContent: 'center' }}>
+                <img src={canada} alt="Canada" style={{ height: '60px', objectFit: 'contain' }} />
+                <img src={federal} alt="Federal" style={{ height: '60px', objectFit: 'contain' }} />
+                <img src={camb} alt="CAMB" style={{ height: '60px', objectFit: 'contain' }} />
+              </div>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', marginTop: '1.5rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                  <div style={{ width: '46px', height: '46px', borderRadius: '50%', background: '#4f46e5', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white' }}>
+                    <PhoneCall size={22} />
+                  </div>
+                  <div>
+                    <p style={{ margin: 0, fontSize: '1.2rem', fontWeight: 700, color: 'white' }}>+971 55 292 0583</p>
+                  </div>
+                </div>
+                
+                <div style={{ display: 'flex', gap: '1.75rem', marginTop: '0.5rem', color: '#94a3b8' }}>
+                  <a href={media.facebook} style={{ color: 'inherit' }}><FaFacebook size={28} /></a>
+                  <a href={media.linkedin} style={{ color: 'inherit' }}><FaLinkedin size={28} /></a>
+                  <a href={media.instagram} style={{ color: 'inherit' }}><FaInstagram size={28} /></a>
+                  <a href={media.youtube} style={{ color: 'inherit' }}><FaYoutube size={28} /></a>
                 </div>
               </div>
-              <div style={{ display: 'flex', gap: '1.5rem', marginTop: '0.5rem', color: '#94a3b8', fontSize: '1.5rem' }}>
-                <a href={media.facebook} style={{ color: 'inherit' }}><RiFacebookCircleLine /></a>
-                <a href={media.linkedin} style={{ color: 'inherit' }}><TbBrandLinkedin /></a>
-                <a href={media.instagram} style={{ color: 'inherit' }}><FaInstagram /></a>
-                <a href={media.youtube} style={{ color: 'inherit' }}><CiYoutube /></a>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </nav>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </nav>
+    </>
   );
 };
 
