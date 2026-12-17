@@ -14,8 +14,22 @@ import logo from '../../assets/logo.png';
 import { Target, Eye, Lightbulb, Handshake, Globe, Rocket, Puzzle } from 'lucide-react';
 import { FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 
+// Simple responsive hook
+const useIsMobile = (breakpoint = 768) => {
+  const [isMobile, setIsMobile] = useState(
+    typeof window !== 'undefined' ? window.innerWidth <= breakpoint : false
+  );
+  useEffect(() => {
+    const onResize = () => setIsMobile(window.innerWidth <= breakpoint);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, [breakpoint]);
+  return isMobile;
+};
+
 const AboutUs = () => {
   const dispatch = useDispatch();
+  const isMobile = useIsMobile(768);
 
   const { loading, error: FeedError, feedbacks: allFeedbacks } = useSelector((state) => state.allFeedbacks);
   const { error: cardError, cards } = useSelector((state) => state.allCards);
@@ -87,7 +101,7 @@ const AboutUs = () => {
         <Fragment>
           <Metadata title={`About Us - The Learning Hub`} />
 
-          <div style={{ minHeight: '100vh', background: '#f8fafc', position: 'relative', overflow: 'hidden' }}>
+          <div style={{ minHeight: '100vh', background: '#f8fafc', position: 'relative', overflow: 'hidden', overflowX: 'hidden' }}>
 
             {/* ================= BACKGROUND ANIMATED ORBS ================= */}
             <motion.div
@@ -101,14 +115,14 @@ const AboutUs = () => {
               style={{ position: 'absolute', bottom: '-10%', right: '-10%', width: '700px', height: '700px', background: 'rgba(236, 72, 153, 0.2)', borderRadius: '50%', filter: 'blur(120px)', pointerEvents: 'none' }}
             />
 
-            {/* ================= HERO BANNER (SHORT + ONE-LINE HEADING) ================= */}
+            {/* ================= HERO BANNER ================= */}
             <div style={{
               position: 'relative',
               background: 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%)',
-              padding: '4rem 1rem 5rem 1rem',
-              marginTop: '145px',
-              minHeight: '360px',
-              maxHeight: '60vh',
+              padding: isMobile ? '2.5rem 1rem 3.5rem 1rem' : '4rem 1rem 5rem 1rem',
+              marginTop: isMobile ? '90px' : '145px',
+              minHeight: isMobile ? '280px' : '360px',
+              maxHeight: isMobile ? 'none' : '60vh',
               display: 'flex',
               alignItems: 'center',
               overflow: 'hidden'
@@ -121,7 +135,7 @@ const AboutUs = () => {
                 transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
                 style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', opacity: 0.06, pointerEvents: 'none', zIndex: 0 }}
               >
-                <img src={logo} alt="TLH Logo" style={{ width: '400px', height: '400px', objectFit: 'contain' }} />
+                <img src={logo} alt="TLH Logo" style={{ width: isMobile ? '240px' : '400px', height: isMobile ? '240px' : '400px', objectFit: 'contain' }} />
               </motion.div>
 
               {/* Small Floating Logos */}
@@ -135,12 +149,12 @@ const AboutUs = () => {
                 <img src={logo} alt="TLH Logo" style={{ width: '60px', height: '60px', objectFit: 'contain' }} />
               </motion.div>
 
-              <div style={{ position: 'relative', maxWidth: '1100px', margin: '0 auto', textAlign: 'center', zIndex: 10 }}>
+              <div style={{ position: 'relative', maxWidth: '1100px', margin: '0 auto', textAlign: 'center', zIndex: 10, width: '100%' }}>
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6 }}
-                  style={{ display: 'inline-block', padding: '0.45rem 1.4rem', borderRadius: '50px', background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)', color: '#e0e7ff', fontSize: '0.95rem', fontWeight: 600, letterSpacing: '1.5px', marginBottom: '1rem', backdropFilter: 'blur(10px)' }}
+                  style={{ display: 'inline-block', padding: '0.45rem 1.4rem', borderRadius: '50px', background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)', color: '#e0e7ff', fontSize: isMobile ? '0.75rem' : '0.95rem', fontWeight: 600, letterSpacing: '1.5px', marginBottom: '1rem', backdropFilter: 'blur(10px)' }}
                 >
                   DISCOVER OUR STORY
                 </motion.div>
@@ -150,12 +164,12 @@ const AboutUs = () => {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: 0.1 }}
                   style={{
-                    fontSize: 'clamp(2rem, 5vw, 3.8rem)',
+                    fontSize: 'clamp(1.8rem, 6vw, 3.8rem)',
                     fontWeight: 900,
                     color: 'white',
                     lineHeight: 1.15,
                     marginBottom: '0.9rem',
-                    whiteSpace: 'nowrap'
+                    whiteSpace: isMobile ? 'normal' : 'nowrap'
                   }}
                 >
                   Who Are <span style={{ background: 'linear-gradient(to right, #818cf8, #c084fc, #f472b6)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
@@ -167,7 +181,7 @@ const AboutUs = () => {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.3 }}
-                  style={{ fontSize: '1.2rem', color: '#cbd5e1', maxWidth: '800px', margin: '0 auto', lineHeight: 1.6 }}
+                  style={{ fontSize: isMobile ? '1rem' : '1.2rem', color: '#cbd5e1', maxWidth: '800px', margin: '0 auto', lineHeight: 1.6, padding: '0 0.5rem' }}
                 >
                   Bridging the gap between traditional education and future-ready skills for students across the globe.
                 </motion.p>
@@ -181,37 +195,37 @@ const AboutUs = () => {
             </div>
 
             {/* ================= MAIN CONTENT ================= */}
-            <div style={{ position: 'relative', maxWidth: '1400px', margin: '-4rem auto 0 auto', padding: '0 1.5rem 5rem 1.5rem', zIndex: 20 }}>
+            <div style={{ position: 'relative', maxWidth: '1400px', margin: isMobile ? '-2rem auto 0 auto' : '-4rem auto 0 auto', padding: isMobile ? '0 1rem 3rem 1rem' : '0 1.5rem 5rem 1.5rem', zIndex: 20 }}>
 
-              {/* SECTION 1: OUR STORY (text) + FULL-WIDTH VIDEO */}
+              {/* SECTION 1: OUR STORY + VIDEO */}
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
-                style={{ background: 'white', borderRadius: '1.75rem', padding: '3rem', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.15)', border: '1px solid #e2e8f0', marginBottom: '6rem' }}
+                style={{ background: 'white', borderRadius: isMobile ? '1.25rem' : '1.75rem', padding: isMobile ? '1.5rem' : '3rem', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.15)', border: '1px solid #e2e8f0', marginBottom: isMobile ? '3rem' : '6rem' }}
               >
-                <h2 style={{ fontSize: '2.8rem', fontWeight: 900, color: '#0f172a', marginBottom: '1.5rem', letterSpacing: '-0.5px' }}>Our Story</h2>
+                <h2 style={{ fontSize: isMobile ? '1.9rem' : '2.8rem', fontWeight: 900, color: '#0f172a', marginBottom: '1.5rem', letterSpacing: '-0.5px' }}>Our Story</h2>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', marginBottom: '2.5rem' }}>
-                  <p style={{ fontSize: '1.25rem', color: '#475569', lineHeight: 1.8, margin: 0 }}>
+                  <p style={{ fontSize: isMobile ? '1.05rem' : '1.25rem', color: '#475569', lineHeight: 1.8, margin: 0 }}>
                     <strong style={{ color: '#0f172a' }}>The Learning Hub (TLH)</strong> is an international ed-tech platform committed to transforming how students learn and grow in today’s world. TLH bridges the gap between traditional education and future-ready skills.
                   </p>
-                  <p style={{ fontSize: '1.25rem', color: '#475569', lineHeight: 1.8, margin: 0 }}>
+                  <p style={{ fontSize: isMobile ? '1.05rem' : '1.25rem', color: '#475569', lineHeight: 1.8, margin: 0 }}>
                     With a presence across the <strong style={{ color: '#0f172a' }}>MENA region and South Asia</strong>, TLH delivers engaging, tech-enabled learning to students in the <strong style={{ color: '#0f172a' }}>UAE, Saudi Arabia, Qatar, Bahrain, Pakistan, India, Bangladesh, and beyond.</strong> Through certified online schooling, personalized tutoring, and immersive STEAM-based programs, TLH provides learners with the tools to succeed in a fast-changing, digital world.
                   </p>
                 </div>
 
-                {/* FULL-WIDTH VIDEO (no crop, full video visible, no controls) */}
-                <div style={{ padding: '2.5rem', background: '#f8fafc', borderRadius: '1.5rem', display: 'flex', justifyContent: 'center' }}>
+                {/* FULL-WIDTH VIDEO — bigger on mobile */}
+                <div style={{ padding: isMobile ? '0.75rem' : '2.5rem', background: '#f8fafc', borderRadius: isMobile ? '1rem' : '1.5rem', display: 'flex', justifyContent: 'center' }}>
                   <motion.div
                     whileHover={{ scale: 1.01 }}
                     transition={{ type: "spring", stiffness: 300 }}
                     style={{
                       width: '100%',
-                      borderRadius: '1rem',
+                      borderRadius: isMobile ? '0.75rem' : '1rem',
                       overflow: 'hidden',
                       boxShadow: '0 20px 40px -10px rgba(0, 0, 0, 0.15)',
-                      border: '4px solid white',
+                      border: isMobile ? '2px solid white' : '4px solid white',
                       background: '#0f172a',
                       display: 'flex',
                       justifyContent: 'center'
@@ -229,9 +243,9 @@ const AboutUs = () => {
                       style={{
                         width: '100%',
                         height: 'auto',
-                        maxHeight: '750px',
+                        maxHeight: isMobile ? 'none' : '750px',
                         display: 'block',
-                        objectFit: 'contain',
+                        objectFit: isMobile ? 'cover' : 'contain',
                         pointerEvents: 'none'
                       }}
                     />
@@ -239,43 +253,43 @@ const AboutUs = () => {
                 </div>
               </motion.div>
 
-              {/* SECTION 2: MISSION & VISION CARDS */}
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))', gap: '3rem', marginBottom: '6rem' }}>
-                <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} whileHover={{ y: -10, boxShadow: '0 30px 60px -15px rgba(79, 70, 229, 0.2)' }} style={{ background: 'white', padding: '3rem', borderRadius: '1.75rem', boxShadow: '0 15px 40px -10px rgba(0,0,0,0.08)', border: '1px solid #e2e8f0', textAlign: 'center', position: 'relative', overflow: 'hidden', transition: 'box-shadow 0.3s' }}>
+              {/* SECTION 2: MISSION & VISION CARDS — fixed overflow */}
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: isMobile ? '1.5rem' : '3rem', marginBottom: isMobile ? '3rem' : '6rem' }}>
+                <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} whileHover={{ y: -10, boxShadow: '0 30px 60px -15px rgba(79, 70, 229, 0.2)' }} style={{ background: 'white', padding: isMobile ? '1.75rem' : '3rem', borderRadius: isMobile ? '1.25rem' : '1.75rem', boxShadow: '0 15px 40px -10px rgba(0,0,0,0.08)', border: '1px solid #e2e8f0', textAlign: 'center', position: 'relative', overflow: 'hidden', transition: 'box-shadow 0.3s', minWidth: 0 }}>
                   <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '5px', background: 'linear-gradient(to right, #4f46e5, #db2777)' }} />
-                  <div style={{ width: '90px', height: '90px', background: 'linear-gradient(135deg, #eef2ff 0%, #fce7f3 100%)', borderRadius: '1.25rem', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.5rem auto', color: '#4f46e5' }}><Target size={44} strokeWidth={1.75} /></div>
-                  <h3 style={{ fontSize: '1.8rem', fontWeight: 800, color: '#0f172a', marginBottom: '1rem' }}>Our Mission</h3>
-                  <p style={{ color: '#475569', lineHeight: 1.8, fontSize: '1.15rem', margin: 0 }}>To make modern, meaningful education accessible to every learner, anywhere in the world, through innovative teaching, technology-driven programs, and personalized support that nurtures curiosity, creativity, and lifelong confidence.</p>
+                  <div style={{ width: isMobile ? '70px' : '90px', height: isMobile ? '70px' : '90px', background: 'linear-gradient(135deg, #eef2ff 0%, #fce7f3 100%)', borderRadius: '1.25rem', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.5rem auto', color: '#4f46e5' }}><Target size={isMobile ? 34 : 44} strokeWidth={1.75} /></div>
+                  <h3 style={{ fontSize: isMobile ? '1.5rem' : '1.8rem', fontWeight: 800, color: '#0f172a', marginBottom: '1rem' }}>Our Mission</h3>
+                  <p style={{ color: '#475569', lineHeight: 1.8, fontSize: isMobile ? '1rem' : '1.15rem', margin: 0 }}>To make modern, meaningful education accessible to every learner, anywhere in the world, through innovative teaching, technology-driven programs, and personalized support that nurtures curiosity, creativity, and lifelong confidence.</p>
                 </motion.div>
 
-                <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }} whileHover={{ y: -10, boxShadow: '0 30px 60px -15px rgba(79, 70, 229, 0.2)' }} style={{ background: 'white', padding: '3rem', borderRadius: '1.75rem', boxShadow: '0 15px 40px -10px rgba(0,0,0,0.08)', border: '1px solid #e2e8f0', textAlign: 'center', position: 'relative', overflow: 'hidden', transition: 'box-shadow 0.3s' }}>
+                <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }} whileHover={{ y: -10, boxShadow: '0 30px 60px -15px rgba(79, 70, 229, 0.2)' }} style={{ background: 'white', padding: isMobile ? '1.75rem' : '3rem', borderRadius: isMobile ? '1.25rem' : '1.75rem', boxShadow: '0 15px 40px -10px rgba(0,0,0,0.08)', border: '1px solid #e2e8f0', textAlign: 'center', position: 'relative', overflow: 'hidden', transition: 'box-shadow 0.3s', minWidth: 0 }}>
                   <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '5px', background: 'linear-gradient(to right, #db2777, #4f46e5)' }} />
-                  <div style={{ width: '90px', height: '90px', background: 'linear-gradient(135deg, #fce7f3 0%, #eef2ff 100%)', borderRadius: '1.25rem', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.5rem auto', color: '#db2777' }}><Eye size={44} strokeWidth={1.75} /></div>
-                  <h3 style={{ fontSize: '1.8rem', fontWeight: 800, color: '#0f172a', marginBottom: '1rem' }}>Our Vision</h3>
-                  <p style={{ color: '#475569', lineHeight: 1.8, fontSize: '1.15rem', margin: 0 }}>To be a global leader in online education by shaping future-ready learners equipped with 21st-century skills, scientific thinking, and a passion for innovation.</p>
+                  <div style={{ width: isMobile ? '70px' : '90px', height: isMobile ? '70px' : '90px', background: 'linear-gradient(135deg, #fce7f3 0%, #eef2ff 100%)', borderRadius: '1.25rem', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.5rem auto', color: '#db2777' }}><Eye size={isMobile ? 34 : 44} strokeWidth={1.75} /></div>
+                  <h3 style={{ fontSize: isMobile ? '1.5rem' : '1.8rem', fontWeight: 800, color: '#0f172a', marginBottom: '1rem' }}>Our Vision</h3>
+                  <p style={{ color: '#475569', lineHeight: 1.8, fontSize: isMobile ? '1rem' : '1.15rem', margin: 0 }}>To be a global leader in online education by shaping future-ready learners equipped with 21st-century skills, scientific thinking, and a passion for innovation.</p>
                 </motion.div>
               </div>
 
               {/* SECTION 3: CORE VALUES */}
-              <div style={{ marginBottom: '6rem' }}>
-                <h2 style={{ fontSize: '2.8rem', fontWeight: 900, color: '#0f172a', textAlign: 'center', marginBottom: '3.5rem', letterSpacing: '-0.5px' }}>Our Core Values</h2>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '2.5rem' }}>
+              <div style={{ marginBottom: isMobile ? '3rem' : '6rem' }}>
+                <h2 style={{ fontSize: isMobile ? '1.9rem' : '2.8rem', fontWeight: 900, color: '#0f172a', textAlign: 'center', marginBottom: isMobile ? '2rem' : '3.5rem', letterSpacing: '-0.5px' }}>Our Core Values</h2>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: isMobile ? '1.25rem' : '2.5rem' }}>
                   {coreValues.map((value, i) => (
-                    <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} whileHover={{ y: -10, boxShadow: '0 30px 60px -15px rgba(79, 70, 229, 0.2)' }} style={{ background: 'white', padding: '2.75rem 2.25rem', borderRadius: '1.75rem', boxShadow: '0 15px 40px -10px rgba(0,0,0,0.08)', border: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', position: 'relative', overflow: 'hidden', transition: 'box-shadow 0.3s' }}>
+                    <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} whileHover={{ y: -10, boxShadow: '0 30px 60px -15px rgba(79, 70, 229, 0.2)' }} style={{ background: 'white', padding: isMobile ? '1.75rem 1.25rem' : '2.75rem 2.25rem', borderRadius: isMobile ? '1.25rem' : '1.75rem', boxShadow: '0 15px 40px -10px rgba(0,0,0,0.08)', border: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', position: 'relative', overflow: 'hidden', transition: 'box-shadow 0.3s', minWidth: 0 }}>
                       <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '5px', background: 'linear-gradient(to right, #4f46e5, #db2777)' }} />
-                      <div style={{ width: '80px', height: '80px', borderRadius: '1.25rem', background: 'linear-gradient(135deg, #eef2ff 0%, #fce7f3 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#4f46e5', marginBottom: '1.5rem' }}>{value.icon}</div>
-                      <h4 style={{ fontWeight: 800, color: '#0f172a', fontSize: '1.5rem', margin: '0 0 1rem 0' }}>{value.title}</h4>
-                      <p style={{ color: '#475569', fontSize: '1.08rem', lineHeight: 1.75, margin: 0 }}>{value.desc}</p>
+                      <div style={{ width: isMobile ? '64px' : '80px', height: isMobile ? '64px' : '80px', borderRadius: '1.25rem', background: 'linear-gradient(135deg, #eef2ff 0%, #fce7f3 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#4f46e5', marginBottom: '1.25rem' }}>{value.icon}</div>
+                      <h4 style={{ fontWeight: 800, color: '#0f172a', fontSize: isMobile ? '1.25rem' : '1.5rem', margin: '0 0 0.75rem 0' }}>{value.title}</h4>
+                      <p style={{ color: '#475569', fontSize: isMobile ? '0.98rem' : '1.08rem', lineHeight: 1.7, margin: 0 }}>{value.desc}</p>
                     </motion.div>
                   ))}
                 </div>
               </div>
 
               {/* SECTION 4: TESTIMONIALS */}
-              <div style={{ marginBottom: '7rem' }}>
-                <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
-                  <h2 style={{ fontSize: '2.8rem', fontWeight: 900, color: '#0f172a', marginBottom: '1rem' }}>What Parents Say</h2>
-                  <p style={{ fontSize: '1.2rem', fontWeight: 600, color: '#475569', margin: 0 }}>Hear from our global community</p>
+              <div style={{ marginBottom: isMobile ? '3.5rem' : '7rem' }}>
+                <div style={{ textAlign: 'center', marginBottom: isMobile ? '2rem' : '3.5rem' }}>
+                  <h2 style={{ fontSize: isMobile ? '1.9rem' : '2.8rem', fontWeight: 900, color: '#0f172a', marginBottom: '1rem' }}>What Parents Say</h2>
+                  <p style={{ fontSize: isMobile ? '1rem' : '1.2rem', fontWeight: 600, color: '#475569', margin: 0 }}>Hear from our global community</p>
                 </div>
 
                 <motion.div
@@ -286,17 +300,17 @@ const AboutUs = () => {
                   style={{
                     position: 'relative',
                     background: 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%)',
-                    padding: '5rem 4rem',
-                    borderRadius: '2.5rem',
+                    padding: isMobile ? '2.5rem 1.25rem' : '5rem 4rem',
+                    borderRadius: isMobile ? '1.5rem' : '2.5rem',
                     boxShadow: '0 40px 80px -20px rgba(0,0,0,0.4)',
                     overflow: 'hidden',
-                    minHeight: '380px',
+                    minHeight: isMobile ? '300px' : '380px',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center'
                   }}
                 >
-                  <div style={{ position: 'absolute', top: '20px', left: '40px', fontSize: '220px', color: 'rgba(255,255,255,0.03)', fontFamily: 'serif', lineHeight: 1 }}>"</div>
+                  <div style={{ position: 'absolute', top: '20px', left: '40px', fontSize: isMobile ? '120px' : '220px', color: 'rgba(255,255,255,0.03)', fontFamily: 'serif', lineHeight: 1 }}>"</div>
                   <div style={{ position: 'absolute', bottom: '-100px', right: '-50px', width: '400px', height: '400px', background: 'rgba(99, 102, 241, 0.15)', borderRadius: '50%', filter: 'blur(100px)' }} />
 
                   <AnimatePresence mode="wait">
@@ -309,16 +323,16 @@ const AboutUs = () => {
                         transition={{ duration: 0.5 }}
                         style={{ position: 'relative', zIndex: 10, width: '100%', maxWidth: '1000px', textAlign: 'center' }}
                       >
-                        <p style={{ fontSize: '1.8rem', fontStyle: 'italic', color: '#f8fafc', lineHeight: 1.8, marginBottom: '3rem', fontWeight: 500 }}>
+                        <p style={{ fontSize: isMobile ? '1.05rem' : '1.8rem', fontStyle: 'italic', color: '#f8fafc', lineHeight: 1.8, marginBottom: isMobile ? '1.5rem' : '3rem', fontWeight: 500 }}>
                           "{allFeedbacks[feedbackIndex].description}"
                         </p>
-                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '1.5rem' }}>
-                          <div style={{ width: '80px', height: '80px', borderRadius: '50%', background: 'linear-gradient(to bottom right, #818cf8, #db2777)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold', color: 'white', fontSize: '2rem', boxShadow: '0 10px 30px -5px rgba(219, 39, 119, 0.5)' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: isMobile ? '0.9rem' : '1.5rem' }}>
+                          <div style={{ width: isMobile ? '56px' : '80px', height: isMobile ? '56px' : '80px', borderRadius: '50%', background: 'linear-gradient(to bottom right, #818cf8, #db2777)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold', color: 'white', fontSize: isMobile ? '1.4rem' : '2rem', boxShadow: '0 10px 30px -5px rgba(219, 39, 119, 0.5)', flexShrink: 0 }}>
                             {allFeedbacks[feedbackIndex].name.charAt(0)}
                           </div>
                           <div style={{ textAlign: 'left' }}>
-                            <h4 style={{ fontWeight: 800, color: 'white', margin: 0, fontSize: '1.5rem' }}>{allFeedbacks[feedbackIndex].name}</h4>
-                            <p style={{ color: '#a5b4fc', fontSize: '1.1rem', margin: 0, fontWeight: 500, marginTop: '0.2rem' }}>{allFeedbacks[feedbackIndex].title}</p>
+                            <h4 style={{ fontWeight: 800, color: 'white', margin: 0, fontSize: isMobile ? '1.1rem' : '1.5rem' }}>{allFeedbacks[feedbackIndex].name}</h4>
+                            <p style={{ color: '#a5b4fc', fontSize: isMobile ? '0.9rem' : '1.1rem', margin: 0, fontWeight: 500, marginTop: '0.2rem' }}>{allFeedbacks[feedbackIndex].title}</p>
                           </div>
                         </div>
                       </motion.div>
@@ -328,12 +342,12 @@ const AboutUs = () => {
               </div>
 
               {/* SECTION 5: GLOBAL IMPACT CARDS */}
-              <div style={{ marginBottom: '7rem' }}>
-                <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
-                  <h2 style={{ fontSize: '2.8rem', fontWeight: 900, color: '#0f172a', marginBottom: '1rem' }}>Our Global Impact</h2>
-                  <p style={{ fontSize: '1.2rem', fontWeight: 600, color: '#475569', margin: 0 }}>Numbers that speak for themselves</p>
+              <div style={{ marginBottom: isMobile ? '3.5rem' : '7rem' }}>
+                <div style={{ textAlign: 'center', marginBottom: isMobile ? '2rem' : '4rem' }}>
+                  <h2 style={{ fontSize: isMobile ? '1.9rem' : '2.8rem', fontWeight: 900, color: '#0f172a', marginBottom: '1rem' }}>Our Global Impact</h2>
+                  <p style={{ fontSize: isMobile ? '1rem' : '1.2rem', fontWeight: 600, color: '#475569', margin: 0 }}>Numbers that speak for themselves</p>
                 </div>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '3rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: isMobile ? '1.5rem' : '3rem' }}>
                   {cards && cards.map((card, i) => (
                     <motion.div
                       key={card._id}
@@ -344,8 +358,8 @@ const AboutUs = () => {
                       whileHover={{ y: -10, boxShadow: '0 30px 60px -15px rgba(0,0,0,0.1)' }}
                       style={{
                         background: 'white',
-                        borderRadius: '2rem',
-                        padding: '3rem 2rem',
+                        borderRadius: isMobile ? '1.25rem' : '2rem',
+                        padding: isMobile ? '1.75rem 1rem' : '3rem 2rem',
                         display: 'flex',
                         flexDirection: 'column',
                         alignItems: 'center',
@@ -354,11 +368,12 @@ const AboutUs = () => {
                         boxShadow: '0 15px 35px -10px rgba(0,0,0,0.05)',
                         border: '1px solid #f1f5f9',
                         position: 'relative',
-                        overflow: 'hidden'
+                        overflow: 'hidden',
+                        minWidth: 0
                       }}
                     >
                       <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '6px', background: 'linear-gradient(to right, #4f46e5, #db2777)' }} />
-                      <div style={{ transform: 'scale(1.15)', marginBottom: '1.5rem' }}>
+                      <div style={{ transform: isMobile ? 'scale(1)' : 'scale(1.15)', marginBottom: '1.5rem', width: '100%' }}>
                         <ClientCard card={card} />
                       </div>
                     </motion.div>
@@ -366,34 +381,34 @@ const AboutUs = () => {
                 </div>
               </div>
 
-              {/* SECTION 6: TEACHERS CAROUSEL (HOME-STYLE CHEVRON BUTTONS) */}
+              {/* SECTION 6: TEACHERS CAROUSEL */}
               <div>
-                <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
-                  <p style={{ color: '#6366f1', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '2px', fontSize: '0.95rem', marginBottom: '0.5rem' }}>Our Team Members</p>
-                  <h2 style={{ fontSize: '2.8rem', fontWeight: 900, color: '#0f172a', margin: 0 }}>Experienced Team</h2>
+                <div style={{ textAlign: 'center', marginBottom: isMobile ? '2rem' : '3.5rem' }}>
+                  <p style={{ color: '#6366f1', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '2px', fontSize: isMobile ? '0.8rem' : '0.95rem', marginBottom: '0.5rem' }}>Our Team Members</p>
+                  <h2 style={{ fontSize: isMobile ? '1.9rem' : '2.8rem', fontWeight: 900, color: '#0f172a', margin: 0 }}>Experienced Team</h2>
                 </div>
 
                 <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-                  <button onClick={scrollLeft} style={{ position: 'absolute', left: '-25px', zIndex: 10, width: '60px', height: '60px', borderRadius: '50%', background: '#4f46e5', border: 'none', boxShadow: '0 10px 25px rgba(79, 70, 229, 0.4)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', transition: 'all 0.2s' }}>
-                    <FiChevronLeft size={28} />
+                  <button onClick={scrollLeft} style={{ position: 'absolute', left: isMobile ? '-8px' : '-25px', zIndex: 10, width: isMobile ? '44px' : '60px', height: isMobile ? '44px' : '60px', borderRadius: '50%', background: '#4f46e5', border: 'none', boxShadow: '0 10px 25px rgba(79, 70, 229, 0.4)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', transition: 'all 0.2s' }}>
+                    <FiChevronLeft size={isMobile ? 22 : 28} />
                   </button>
 
                   <div
                     ref={teacherScrollRef}
                     onMouseEnter={() => setIsHovering(true)}
                     onMouseLeave={() => setIsHovering(false)}
-                    style={{ display: 'flex', gap: '2rem', overflowX: 'auto', padding: '1.5rem 0.5rem', scrollBehavior: 'smooth', msOverflowStyle: 'none', scrollbarWidth: 'none' }}
+                    style={{ display: 'flex', gap: isMobile ? '1rem' : '2rem', overflowX: 'auto', padding: isMobile ? '0.75rem 0.25rem' : '1.5rem 0.5rem', scrollBehavior: 'smooth', msOverflowStyle: 'none', scrollbarWidth: 'none' }}
                     className="hide-scrollbar"
                   >
                     {teachers && teachers.map((member) => (
-                      <div key={member._id} style={{ minWidth: '400px', flexShrink: 0 }}>
+                      <div key={member._id} style={{ minWidth: isMobile ? '85vw' : '400px', flexShrink: 0 }}>
                         <TeacherCard member={member} />
                       </div>
                     ))}
                   </div>
 
-                  <button onClick={scrollRight} style={{ position: 'absolute', right: '-25px', zIndex: 10, width: '60px', height: '60px', borderRadius: '50%', background: '#4f46e5', border: 'none', boxShadow: '0 10px 25px rgba(79, 70, 229, 0.4)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', transition: 'all 0.2s' }}>
-                    <FiChevronRight size={28} />
+                  <button onClick={scrollRight} style={{ position: 'absolute', right: isMobile ? '-8px' : '-25px', zIndex: 10, width: isMobile ? '44px' : '60px', height: isMobile ? '44px' : '60px', borderRadius: '50%', background: '#4f46e5', border: 'none', boxShadow: '0 10px 25px rgba(79, 70, 229, 0.4)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', transition: 'all 0.2s' }}>
+                    <FiChevronRight size={isMobile ? 22 : 28} />
                   </button>
                 </div>
               </div>
