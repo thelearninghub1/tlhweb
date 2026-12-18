@@ -19,34 +19,55 @@ const SupportCard = ({ partner, index }) => {
           alignItems: 'center',
           background: 'white',
           borderRadius: '2rem',
-          padding: '2rem',
-          boxShadow: '0 20px 40px -10px rgba(0,0,0,0.08)',
-          border: '1px solid #f1f5f9'
+          padding: '3rem',
+          boxShadow: '0 25px 50px -12px rgba(0,0,0,0.15)',
+          border: '1px solid #e2e8f0',
+          position: 'relative',
+          overflow: 'hidden'
         }}
       >
+        {/* Top gradient accent bar */}
+        <div style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          height: '6px',
+          background: 'linear-gradient(to right, #4f46e5, #db2777)'
+        }} />
+
         {/* Image Side */}
-        <div style={{ flex: '1 1 300px', width: '100%' }}>
-          {/* FIX: Added background and padding, and changed objectFit to 'contain' so the full image shows */}
-          <div style={{ 
-            borderRadius: '1.5rem', 
-            overflow: 'hidden', 
-            boxShadow: '0 10px 30px -10px rgba(0,0,0,0.15)',
+        <div style={{ flex: '1 1 450px', width: '100%' }}>
+          <div style={{
+            borderRadius: '1.5rem',
+            overflow: 'hidden',
+            boxShadow: '0 20px 40px -10px rgba(0,0,0,0.15)',
             position: 'relative',
             background: '#f8fafc',
-            padding: '1rem'
+            padding: '1.5rem',
+            border: '1px solid #e2e8f0'
           }}>
-            <img 
-              src={partner.avatar.url} 
-              alt={partner.title} 
-              style={{ width: '100%', height: '300px', objectFit: 'contain', display: 'block' }} 
+            <img
+              src={partner.avatar.url}
+              alt={partner.title}
+              style={{ width: '100%', height: '420px', objectFit: 'contain', display: 'block' }}
             />
             {/* Floating Number Accent */}
-            <div style={{ 
-              position: 'absolute', bottom: '1rem', left: '1rem', 
-              background: 'rgba(255,255,255,0.9)', backdropFilter: 'blur(10px)',
-              width: '48px', height: '48px', borderRadius: '50%',
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              color: '#4f46e5', fontSize: '1.25rem', fontWeight: 'bold', boxShadow: '0 4px 6px rgba(0,0,0,0.1)'
+            <div style={{
+              position: 'absolute',
+              bottom: '1.5rem',
+              left: '1.5rem',
+              background: 'linear-gradient(to right, #4f46e5, #db2777)',
+              width: '64px',
+              height: '64px',
+              borderRadius: '50%',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: 'white',
+              fontSize: '1.6rem',
+              fontWeight: 800,
+              boxShadow: '0 10px 25px -5px rgba(79, 70, 229, 0.5)'
             }}>
               {index + 1}
             </div>
@@ -54,11 +75,23 @@ const SupportCard = ({ partner, index }) => {
         </div>
 
         {/* Text Side */}
-        <div style={{ flex: '1 1 300px' }}>
-          <h2 style={{ fontSize: '1.75rem', fontWeight: 'bold', color: '#0f172a', marginBottom: '1rem', lineHeight: 1.2 }}>
+        <div style={{ flex: '1 1 450px' }}>
+          <h2 style={{
+            fontSize: 'clamp(1.8rem, 3vw, 2.5rem)',
+            fontWeight: 900,
+            color: '#0f172a',
+            marginBottom: '1.25rem',
+            lineHeight: 1.2,
+            letterSpacing: '-0.5px'
+          }}>
             {partner.title}
           </h2>
-          <p style={{ color: '#475569', fontSize: '1.05rem', lineHeight: 1.8, margin: 0 }}>
+          <p style={{
+            color: '#475569',
+            fontSize: '1.25rem',
+            lineHeight: 1.8,
+            margin: 0
+          }}>
             {partner.description}
           </p>
         </div>

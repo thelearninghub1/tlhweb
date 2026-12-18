@@ -1,14 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-// Lucide Icons (UI)
-import { 
-  ChevronDown, 
-  PhoneCall, 
-  Menu, 
-  X, 
-  GraduationCap
-} from 'lucide-react';
-// React Icons (Social Media Brands)
+import { ChevronDown, PhoneCall, Menu, X, GraduationCap } from 'lucide-react';
 import { FaFacebook, FaInstagram, FaLinkedin, FaYoutube } from 'react-icons/fa';
 
 import logo from '../../../assets/logo.png';
@@ -62,23 +54,22 @@ const media = {
   youtube: "https://youtube.com/@thelearninghub_tlh.?si=HTuOvOPLsPBva8Yu"
 };
 
-// Controlled Dropdown Component
 const DesktopDropdown = ({ title, mainLink, items }) => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div 
+    <div
       style={{ position: 'relative', display: 'inline-block' }}
       onMouseEnter={() => setIsOpen(true)}
       onMouseLeave={() => setIsOpen(false)}
     >
-      <Link 
-        to={mainLink} 
+      <Link
+        to={mainLink}
         style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'white', textDecoration: 'none', fontWeight: 600, fontSize: '1.15rem', padding: '1rem 0' }}
       >
         {title} <ChevronDown size={18} style={{ transform: isOpen ? 'rotate(180deg)' : 'rotate(0)', transition: 'transform 0.2s' }} />
       </Link>
-      
+
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -105,12 +96,10 @@ const DesktopDropdown = ({ title, mainLink, items }) => {
             }}
           >
             {items.map((item) => (
-              <Link 
-                key={item.name} 
+              <Link
+                key={item.name}
                 to={`/${item.nameLink}`}
-                style={{ 
-                  color: '#cbd5e1', textDecoration: 'none', fontSize: '1.1rem', padding: '0.7rem 1rem', borderRadius: '0.5rem', transition: 'all 0.2s' 
-                }}
+                style={{ color: '#cbd5e1', textDecoration: 'none', fontSize: '1.1rem', padding: '0.7rem 1rem', borderRadius: '0.5rem', transition: 'all 0.2s' }}
                 className="hover:bg-indigo-500/20 hover:text-white hover:pl-5"
               >
                 {item.name}
@@ -123,7 +112,6 @@ const DesktopDropdown = ({ title, mainLink, items }) => {
   );
 };
 
-// Mobile Accordion Component
 const MobileAccordion = ({ title, mainLink, items, isOpen, toggle, closeMenu }) => {
   return (
     <div style={{ borderBottom: '1px solid rgba(255,255,255,0.05)', paddingBottom: '0.5rem', marginBottom: '0.5rem' }}>
@@ -135,8 +123,8 @@ const MobileAccordion = ({ title, mainLink, items, isOpen, toggle, closeMenu }) 
         >
           {title}
         </Link>
-        <button 
-          onClick={toggle} 
+        <button
+          onClick={toggle}
           style={{ background: 'transparent', border: 'none', color: '#a5b4fc', cursor: 'pointer', padding: '0.5rem', display: 'flex', alignItems: 'center' }}
         >
           <motion.div animate={{ rotate: isOpen ? 180 : 0 }}>
@@ -144,7 +132,7 @@ const MobileAccordion = ({ title, mainLink, items, isOpen, toggle, closeMenu }) 
           </motion.div>
         </button>
       </div>
-      
+
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -155,8 +143,8 @@ const MobileAccordion = ({ title, mainLink, items, isOpen, toggle, closeMenu }) 
           >
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', paddingLeft: '1rem', paddingTop: '0.5rem' }}>
               {items.map((item) => (
-                <Link 
-                  key={item.name} 
+                <Link
+                  key={item.name}
                   to={`/${item.nameLink}`}
                   onClick={closeMenu}
                   style={{ color: '#94a3b8', textDecoration: 'none', fontSize: '1.1rem', padding: '0.5rem 0' }}
@@ -184,6 +172,9 @@ const Header = () => {
     contact: false,
   });
 
+  const topBarRef = useRef(null);
+  const navBarRef = useRef(null);
+
   const handleClick = () => setClicked(!clicked);
   const closeMobileMenu = () => setClicked(false);
 
@@ -193,6 +184,27 @@ const Header = () => {
       [menuName]: !prev[menuName]
     }));
   };
+
+  // Dynamically measure header height and set CSS variable
+  useEffect(() => {
+    const updateHeight = () => {
+      const topHeight = topBarRef.current ? topBarRef.current.offsetHeight : 0;
+      const navHeight = navBarRef.current ? navBarRef.current.offsetHeight : 0;
+      document.documentElement.style.setProperty('--header-total-height', `${topHeight + navHeight}px`);
+    };
+
+    updateHeight();
+    window.addEventListener('resize', updateHeight);
+
+    const observer = new ResizeObserver(updateHeight);
+    if (topBarRef.current) observer.observe(topBarRef.current);
+    if (navBarRef.current) observer.observe(navBarRef.current);
+
+    return () => {
+      window.removeEventListener('resize', updateHeight);
+      observer.disconnect();
+    };
+  }, [screenWidth, clicked]);
 
   useEffect(() => {
     const handleResize = () => setScreenWidth(window.innerWidth);
@@ -209,55 +221,69 @@ const Header = () => {
   }, []);
 
   const isMobile = screenWidth <= 1350;
+  const isSmallMobile = screenWidth <= 640;
 
   return (
     <>
-      {/* TOP ANNOUNCEMENT BAR (Same gradient as main logo) */}
-      <div style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        width: '100%',
-        zIndex: 10000,
-        background: 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%)', 
-        color: 'white',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '0 2rem',
-        height: '70px', 
-        borderBottom: '1px solid rgba(255,255,255,0.1)',
-        boxShadow: '0 4px 15px rgba(0,0,0,0.2)'
-      }}>
-        {/* Center Text & Button */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
-          <span style={{ fontSize: isMobile ? '1rem' : '1.25rem', fontWeight: 600, letterSpacing: '0.5px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <GraduationCap size={26} color="#fbbf24" /> 
+      {/* TOP ANNOUNCEMENT BAR */}
+      <div
+        ref={topBarRef}
+        style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          width: '100%',
+          zIndex: 10000,
+          background: 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%)',
+          color: 'white',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: isSmallMobile ? '0.75rem 1rem' : '0.75rem 2rem',
+          borderBottom: '1px solid rgba(255,255,255,0.1)',
+          boxShadow: '0 4px 15px rgba(0,0,0,0.2)',
+          textAlign: 'center'
+        }}
+      >
+        <div style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: isSmallMobile ? '0.75rem' : '1.5rem',
+          flexWrap: 'wrap',
+          maxWidth: '1500px',
+          width: '100%'
+        }}>
+          <span style={{
+            fontSize: isSmallMobile ? '0.85rem' : (isMobile ? '1rem' : '1.25rem'),
+            fontWeight: 600,
+            letterSpacing: '0.3px',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '6px',
+            lineHeight: 1.4,
+            flexWrap: 'wrap',
+            justifyContent: 'center'
+          }}>
+            <GraduationCap size={isSmallMobile ? 20 : 26} color="#fbbf24" style={{ flexShrink: 0 }} />
             <span>
               <strong style={{ color: '#fbbf24' }}>Hundreds of Ivy League Offers!</strong> See Our Record-Breaking Class of 2030 Results!
             </span>
           </span>
-          <Link 
-            to="/apply-now" 
-            style={{ 
-              color: '#1e1b4b', 
-              textDecoration: 'none', 
-              fontWeight: 700, 
-              padding: '0.5rem 1.5rem', 
-              background: '#fbbf24', 
+          <Link
+            to="/apply-now"
+            style={{
+              color: '#1e1b4b',
+              textDecoration: 'none',
+              fontWeight: 700,
+              padding: isSmallMobile ? '0.4rem 1rem' : '0.5rem 1.5rem',
+              background: '#fbbf24',
               borderRadius: '30px',
-              fontSize: '1.1rem',
+              fontSize: isSmallMobile ? '0.85rem' : '1.1rem',
               transition: 'all 0.2s',
               whiteSpace: 'nowrap',
-              boxShadow: '0 4px 15px rgba(251, 191, 36, 0.4)'
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.transform = 'scale(1.05)';
-              e.currentTarget.style.background = '#f59e0b';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.transform = 'scale(1)';
-              e.currentTarget.style.background = '#fbbf24';
+              boxShadow: '0 4px 15px rgba(251, 191, 36, 0.4)',
+              flexShrink: 0
             }}
           >
             Apply Now
@@ -266,29 +292,48 @@ const Header = () => {
       </div>
 
       {/* MAIN NAVIGATION */}
-      <nav style={{
-        position: 'fixed',
-        top: '70px', 
-        left: 0,
-        width: '100%',
-        zIndex: 9999,
-        overflow: 'visible',
-        transition: 'all 0.3s ease',
-        background: isScrolled ? 'rgba(15, 23, 42, 0.95)' : 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%)',
-        backdropFilter: isScrolled ? 'blur(16px)' : 'none',
-        borderBottom: isScrolled ? '1px solid rgba(255,255,255,0.1)' : '1px solid transparent',
-        boxShadow: isScrolled ? '0 10px 30px -10px rgba(0,0,0,0.5)' : 'none',
-        padding: isScrolled ? '0.5rem 0' : '0'
-      }}>
-        
-        <div style={{ maxWidth: '1500px', margin: '0 auto', padding: '0 2rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '140px', overflow: 'visible' }}>
-          
-          {/* PART 1: Main Logo */}
+      <nav
+        ref={navBarRef}
+        style={{
+          position: 'fixed',
+          top: isSmallMobile ? '80px' : '70px',
+          left: 0,
+          width: '100%',
+          zIndex: 9999,
+          overflow: 'visible',
+          transition: 'all 0.3s ease',
+          background: isScrolled ? 'rgba(15, 23, 42, 0.95)' : 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%)',
+          backdropFilter: isScrolled ? 'blur(16px)' : 'none',
+          borderBottom: isScrolled ? '1px solid rgba(255,255,255,0.1)' : '1px solid transparent',
+          boxShadow: isScrolled ? '0 10px 30px -10px rgba(0,0,0,0.5)' : 'none',
+          padding: isScrolled ? '0.3rem 0' : '0'
+        }}
+      >
+        <div style={{
+          maxWidth: '1500px',
+          margin: '0 auto',
+          padding: isSmallMobile ? '0 1rem' : '0 2rem',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          height: isSmallMobile ? '72px' : '140px',
+          // ADDED: On small mobile, add 60px top margin so logo & burger clear the wrapped announcement bar
+          marginTop: isSmallMobile ? '60px' : '0',
+          overflow: 'visible'
+        }}>
           <Link to={`/`} style={{ display: 'flex', alignItems: 'center' }} onClick={closeMobileMenu}>
-            <img src={logo} alt="logo" style={{ height: '100px', width: 'auto', objectFit: 'contain', filter: 'drop-shadow(0 4px 6px rgba(0,0,0,0.3))' }} />
+            <img
+              src={logo}
+              alt="logo"
+              style={{
+                height: isSmallMobile ? '56px' : '100px',
+                width: 'auto',
+                objectFit: 'contain',
+                filter: 'drop-shadow(0 4px 6px rgba(0,0,0,0.3))'
+              }}
+            />
           </Link>
 
-          {/* PART 2: Navigation Links */}
           {!isMobile && (
             <div style={{ display: 'flex', gap: '2rem', alignItems: 'center', overflow: 'visible', margin: '0 auto' }}>
               <DesktopDropdown title="About Us" mainLink="/about-us" items={aboutUs} />
@@ -299,33 +344,22 @@ const Header = () => {
             </div>
           )}
 
-          {/* PART 3: CAMB / Federal / Canada Logos */}
           {!isMobile ? (
             <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
-              <img
-                src={camb}
-                alt="CAMB"
-                style={{ height: '100px', width: 'auto', objectFit: 'contain', filter: 'drop-shadow(0 4px 6px rgba(0,0,0,0.3))' }}
-              />
-              <img
-                src={federal}
-                alt="Federal"
-                style={{ height: '100px', width: 'auto', objectFit: 'contain', filter: 'drop-shadow(0 4px 6px rgba(0,0,0,0.3))' }}
-              />
-              <img
-                src={canada}
-                alt="Canada"
-                style={{ height: '100px', width: 'auto', objectFit: 'contain', filter: 'drop-shadow(0 4px 6px rgba(0,0,0,0.3))' }}
-              />
+              <img src={camb} alt="CAMB" style={{ height: '100px', width: 'auto', objectFit: 'contain' }} />
+              <img src={federal} alt="Federal" style={{ height: '100px', width: 'auto', objectFit: 'contain' }} />
+              <img src={canada} alt="Canada" style={{ height: '100px', width: 'auto', objectFit: 'contain' }} />
             </div>
           ) : (
-            <button onClick={handleClick} style={{ background: 'transparent', border: 'none', color: 'white', cursor: 'pointer', display: 'flex', alignItems: 'center' }}>
-              {clicked ? <X size={36} /> : <Menu size={36} />}
+            <button
+              onClick={handleClick}
+              style={{ background: 'transparent', border: 'none', color: 'white', cursor: 'pointer', display: 'flex', alignItems: 'center' }}
+            >
+              {clicked ? <X size={isSmallMobile ? 28 : 36} /> : <Menu size={isSmallMobile ? 28 : 36} />}
             </button>
           )}
         </div>
 
-        {/* Mobile Menu */}
         <AnimatePresence>
           {isMobile && clicked && (
             <motion.div
@@ -336,79 +370,40 @@ const Header = () => {
                 background: 'rgba(15, 23, 42, 0.98)',
                 backdropFilter: 'blur(10px)',
                 position: 'absolute',
-                top: '140px', 
+                top: isSmallMobile ? '132px' : '140px', // 72px nav + 60px margin on mobile
                 left: 0,
                 width: '100%',
-                maxHeight: 'calc(100vh - 140px)',
+                maxHeight: 'calc(100vh - 180px)',
                 overflowY: 'auto',
-                padding: '1.5rem',
+                padding: '1.25rem',
                 boxShadow: '0 20px 40px rgba(0,0,0,0.5)',
                 borderBottom: '1px solid rgba(255,255,255,0.1)'
               }}
             >
-              <MobileAccordion
-                title="About Us"
-                mainLink="/about-us"
-                items={aboutUs}
-                isOpen={openMenus.about}
-                toggle={() => toggleMenu('about')}
-                closeMenu={closeMobileMenu}
-              />
-              <MobileAccordion
-                title="Admission"
-                mainLink="/apply-now"
-                items={admissions}
-                isOpen={openMenus.admission}
-                toggle={() => toggleMenu('admission')}
-                closeMenu={closeMobileMenu}
-              />
-              <MobileAccordion
-                title="Academics"
-                mainLink="/skills-development-courses"
-                items={services}
-                isOpen={openMenus.academics}
-                toggle={() => toggleMenu('academics')}
-                closeMenu={closeMobileMenu}
-              />
-              <MobileAccordion
-                title="Locations"
-                mainLink="/uae"
-                items={locations}
-                isOpen={openMenus.location}
-                toggle={() => toggleMenu('location')}
-                closeMenu={closeMobileMenu}
-              />
-              <MobileAccordion
-                title="Contact Us"
-                mainLink="/contact-us"
-                items={contactUs}
-                isOpen={openMenus.contact}
-                toggle={() => toggleMenu('contact')}
-                closeMenu={closeMobileMenu}
-              />
+              <MobileAccordion title="About Us" mainLink="/about-us" items={aboutUs} isOpen={openMenus.about} toggle={() => toggleMenu('about')} closeMenu={closeMobileMenu} />
+              <MobileAccordion title="Admission" mainLink="/apply-now" items={admissions} isOpen={openMenus.admission} toggle={() => toggleMenu('admission')} closeMenu={closeMobileMenu} />
+              <MobileAccordion title="Academics" mainLink="/skills-development-courses" items={services} isOpen={openMenus.academics} toggle={() => toggleMenu('academics')} closeMenu={closeMobileMenu} />
+              <MobileAccordion title="Locations" mainLink="/uae" items={locations} isOpen={openMenus.location} toggle={() => toggleMenu('location')} closeMenu={closeMobileMenu} />
+              <MobileAccordion title="Contact Us" mainLink="/contact-us" items={contactUs} isOpen={openMenus.contact} toggle={() => toggleMenu('contact')} closeMenu={closeMobileMenu} />
 
-              {/* Mobile Logos */}
-              <div style={{ display: 'flex', gap: '1.5rem', marginTop: '2rem', paddingBottom: '1.5rem', borderBottom: '1px solid rgba(255,255,255,0.1)', alignItems: 'center', justifyContent: 'center' }}>
-                <img src={canada} alt="Canada" style={{ height: '60px', objectFit: 'contain' }} />
-                <img src={federal} alt="Federal" style={{ height: '60px', objectFit: 'contain' }} />
-                <img src={camb} alt="CAMB" style={{ height: '60px', objectFit: 'contain' }} />
+              <div style={{ display: 'flex', gap: '1rem', marginTop: '1.5rem', paddingBottom: '1rem', borderBottom: '1px solid rgba(255,255,255,0.1)', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap' }}>
+                <img src={canada} alt="Canada" style={{ height: isSmallMobile ? '42px' : '60px', objectFit: 'contain' }} />
+                <img src={federal} alt="Federal" style={{ height: isSmallMobile ? '42px' : '60px', objectFit: 'contain' }} />
+                <img src={camb} alt="CAMB" style={{ height: isSmallMobile ? '42px' : '60px', objectFit: 'contain' }} />
               </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', marginTop: '1.5rem' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', marginTop: '1.25rem' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                  <div style={{ width: '46px', height: '46px', borderRadius: '50%', background: '#4f46e5', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white' }}>
-                    <PhoneCall size={22} />
+                  <div style={{ width: '42px', height: '42px', borderRadius: '50%', background: '#4f46e5', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white' }}>
+                    <PhoneCall size={20} />
                   </div>
-                  <div>
-                    <p style={{ margin: 0, fontSize: '1.2rem', fontWeight: 700, color: 'white' }}>+971 55 292 0583</p>
-                  </div>
+                  <p style={{ margin: 0, fontSize: '1.1rem', fontWeight: 700, color: 'white' }}>+971 55 292 0583</p>
                 </div>
-                
-                <div style={{ display: 'flex', gap: '1.75rem', marginTop: '0.5rem', color: '#94a3b8' }}>
-                  <a href={media.facebook} style={{ color: 'inherit' }}><FaFacebook size={28} /></a>
-                  <a href={media.linkedin} style={{ color: 'inherit' }}><FaLinkedin size={28} /></a>
-                  <a href={media.instagram} style={{ color: 'inherit' }}><FaInstagram size={28} /></a>
-                  <a href={media.youtube} style={{ color: 'inherit' }}><FaYoutube size={28} /></a>
+                <div style={{ display: 'flex', gap: '1.5rem', color: '#94a3b8' }}>
+                  <a href={media.facebook} style={{ color: 'inherit' }}><FaFacebook size={26} /></a>
+                  <a href={media.linkedin} style={{ color: 'inherit' }}><FaLinkedin size={26} /></a>
+                  <a href={media.instagram} style={{ color: 'inherit' }}><FaInstagram size={26} /></a>
+                  <a href={media.youtube} style={{ color: 'inherit' }}><FaYoutube size={26} /></a>
                 </div>
               </div>
             </motion.div>

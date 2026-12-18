@@ -21,8 +21,15 @@ const ContactOptions = () => {
 
   return (
     <div className="contactOptionsContainer">
-      <a href="https://wa.me/+971552920583?text=yourmessage" target="_blank" rel="noopener noreferrer" className="whtButton">
-        <WhatsAppIcon />
+      <a
+        href="https://wa.me/+971552920583?text=yourmessage"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="whtButton"
+        aria-label="Chat on WhatsApp"
+      >
+        <span className="whtPulse" />
+        <WhatsAppIcon className="whtIcon" />
       </a>
     </div>
   );

@@ -9,6 +9,7 @@ import { MdOutlinePhoneInTalk } from "react-icons/md";
 import { HiOutlineMail } from "react-icons/hi";
 import { HiOutlineBadgeCheck } from "react-icons/hi";
 import { motion } from 'framer-motion';
+import { ExternalLink } from 'lucide-react';
 
 const services = [
     { _id: 1, name: "Skills Development", nameLink: "skills-development-courses" },
@@ -205,7 +206,7 @@ const Footer = () => {
                                 </div>
                             </div>
 
-                            {/* Email - FIXED CUT OFF ISSUE */}
+                            {/* Email */}
                             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
                                 <div style={{
                                     flexShrink: 0,
@@ -217,16 +218,16 @@ const Footer = () => {
                                 }}>
                                     <HiOutlineMail />
                                 </div>
-                                <div style={{ minWidth: 0 }}> {/* minWidth prevents flexbox overflow */}
+                                <div style={{ minWidth: 0 }}>
                                     <p style={{ margin: 0, fontSize: '0.9rem', color: '#64748b', fontWeight: 600, letterSpacing: '0.5px', textTransform: 'uppercase' }}>
                                         Email
                                     </p>
-                                    <p style={{ 
-                                        margin: 0, 
-                                        fontSize: '1.05rem', // Adjusted slightly so it fits beautifully
-                                        color: 'white', 
-                                        fontWeight: 600, 
-                                        wordBreak: 'break-all' // Ensures it wraps gracefully if the screen gets too small
+                                    <p style={{
+                                        margin: 0,
+                                        fontSize: '1.05rem',
+                                        color: 'white',
+                                        fontWeight: 600,
+                                        wordBreak: 'break-all'
                                     }}>
                                         support@thelearninghubedu.com
                                     </p>
@@ -265,7 +266,7 @@ const Footer = () => {
                                     display: 'inline-flex',
                                     alignItems: 'center',
                                     justifyContent: 'center',
-                                    gap: '0.4rem',
+                                    gap: '0.5rem',
                                     padding: '0.8rem 1.1rem',
                                     borderRadius: '11px',
                                     background: 'linear-gradient(135deg, #6366f1, #8b5cf6)',
@@ -276,7 +277,7 @@ const Footer = () => {
                                     boxShadow: '0 6px 20px -6px rgba(99, 102, 241, 0.7)'
                                 }}
                             >
-                                Verify our school ↗
+                                Verify our school <ExternalLink size={18} strokeWidth={2.25} />
                             </motion.a>
                         </div>
                     </div>
